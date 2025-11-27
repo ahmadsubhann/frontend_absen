@@ -2,11 +2,11 @@ import 'package:flutter/material.dart';
 import 'screens/login_screen.dart';
 
 void main() {
-  runApp(const MyApp());
+  runApp(MyApp());
 }
 
 class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+  MyApp({Key? key}) : super(key: key);
 
   // This widget is the root of your application.
   @override
@@ -70,7 +70,7 @@ class MyApp extends StatelessWidget {
           labelStyle: TextStyle(color: Color(0xFF6A0DAD)),
           prefixIconColor: Color(0xFF6A0DAD),
         ),
-        cardTheme: const CardTheme(
+        cardTheme: CardThemeData(
           elevation: 4,
           shadowColor: Colors.black26,
           shape: RoundedRectangleBorder(

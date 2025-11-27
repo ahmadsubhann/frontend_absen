@@ -55,10 +55,7 @@ class _StudentsScreenState extends State<StudentsScreen> {
               children: [
                 TextFormField(
                   controller: _nameController,
-                  decoration: const InputDecoration(
-                    labelText: 'Student Name',
-                    border: OutlineInputBorder(),
-                  ),
+                  decoration: const InputDecoration(labelText: 'Student Name'),
                   validator: (value) {
                     if (value == null || value.isEmpty) {
                       return 'Please enter student name';
@@ -69,10 +66,7 @@ class _StudentsScreenState extends State<StudentsScreen> {
                 const SizedBox(height: 10),
                 TextFormField(
                   controller: _nisController,
-                  decoration: const InputDecoration(
-                    labelText: 'NIS',
-                    border: OutlineInputBorder(),
-                  ),
+                  decoration: const InputDecoration(labelText: 'NIS'),
                   validator: (value) {
                     if (value == null || value.isEmpty) {
                       return 'Please enter NIS';
@@ -82,10 +76,7 @@ class _StudentsScreenState extends State<StudentsScreen> {
                 ),
                 const SizedBox(height: 10),
                 DropdownButtonFormField<String>(
-                  decoration: const InputDecoration(
-                    labelText: 'Class',
-                    border: OutlineInputBorder(),
-                  ),
+                  decoration: const InputDecoration(labelText: 'Class'),
                   items: _classes.map((schoolClass) {
                     return DropdownMenuItem(
                       value: schoolClass.id.toString(),
@@ -124,7 +115,9 @@ class _StudentsScreenState extends State<StudentsScreen> {
                     'face_embedding': '[]', // Placeholder
                   };
 
-                  final newStudent = await ApiService().createStudent(studentData);
+                  final newStudent = await ApiService().createStudent(
+                    studentData,
+                  );
 
                   if (newStudent != null) {
                     Navigator.of(context).pop();
@@ -132,6 +125,7 @@ class _StudentsScreenState extends State<StudentsScreen> {
                     ScaffoldMessenger.of(context).showSnackBar(
                       const SnackBar(
                         content: Text('Student added successfully'),
+                        backgroundColor: Color(0xFF6A0DAD),
                       ),
                     );
                   } else {
@@ -139,7 +133,7 @@ class _StudentsScreenState extends State<StudentsScreen> {
                     ScaffoldMessenger.of(context).showSnackBar(
                       const SnackBar(
                         content: Text('Failed to add student'),
-                        backgroundColor: Colors.red,
+                        backgroundColor: Color(0xFF6A0DAD),
                       ),
                     );
                   }
@@ -181,13 +175,14 @@ class _StudentsScreenState extends State<StudentsScreen> {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
             content: Text('Student deleted successfully'),
+            backgroundColor: Color(0xFF6A0DAD),
           ),
         );
       } else {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
             content: Text('Failed to delete student'),
-            backgroundColor: Colors.red,
+            backgroundColor: Color(0xFF6A0DAD),
           ),
         );
       }
@@ -197,9 +192,7 @@ class _StudentsScreenState extends State<StudentsScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Students'),
-      ),
+      appBar: AppBar(title: const Text('Students')),
       body: _isLoading
           ? const Center(child: CircularProgressIndicator())
           : RefreshIndicator(
@@ -213,9 +206,6 @@ class _StudentsScreenState extends State<StudentsScreen> {
                       onPressed: _showAddStudentDialog,
                       icon: const Icon(Icons.add),
                       label: const Text('Add Student'),
-                      style: ElevatedButton.styleFrom(
-                        padding: const EdgeInsets.all(16),
-                      ),
                     ),
                     const SizedBox(height: 20),
                     Expanded(
@@ -231,24 +221,38 @@ class _StudentsScreenState extends State<StudentsScreen> {
                               itemBuilder: (context, index) {
                                 final student = _students[index];
                                 return Card(
-                                  elevation: 2,
-                                  margin: const EdgeInsets.only(bottom: 10),
                                   child: ListTile(
                                     leading: CircleAvatar(
+                                      backgroundColor: const Color(0xFF6A0DAD),
                                       child: Text(
                                         student.studentName.substring(0, 1),
+                                        style: const TextStyle(
+                                          color: Colors.white,
+                                        ),
                                       ),
                                     ),
-                                    title: Text(student.studentName),
+                                    title: Text(
+                                      student.studentName,
+                                      style: const TextStyle(
+                                        fontWeight: FontWeight.bold,
+                                      ),
+                                    ),
                                     subtitle: Text(
-                                        '${student.nis} - ${student.schoolClass?.className ?? 'No Class'}'),
+                                      '${student.nis} - ${student.schoolClass?.className ?? 'No Class'}',
+                                    ),
                                     trailing: Row(
                                       mainAxisSize: MainAxisSize.min,
                                       children: [
                                         IconButton(
-                                          icon: const Icon(Icons.delete),
-                                          onPressed: () => _confirmDeleteStudent(
-                                              student.id, student.studentName),
+                                          icon: const Icon(
+                                            Icons.delete,
+                                            color: Colors.red,
+                                          ),
+                                          onPressed: () =>
+                                              _confirmDeleteStudent(
+                                                student.id,
+                                                student.studentName,
+                                              ),
                                         ),
                                       ],
                                     ),
@@ -263,6 +267,7 @@ class _StudentsScreenState extends State<StudentsScreen> {
             ),
       floatingActionButton: FloatingActionButton(
         onPressed: _loadStudents,
+        backgroundColor: const Color(0xFF6A0DAD),
         child: const Icon(Icons.refresh),
       ),
     );

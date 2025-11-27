@@ -40,10 +40,7 @@ class _ClassesScreenState extends State<ClassesScreen> {
             key: _formKey,
             child: TextFormField(
               controller: _classNameController,
-              decoration: const InputDecoration(
-                labelText: 'Class Name',
-                border: OutlineInputBorder(),
-              ),
+              decoration: const InputDecoration(labelText: 'Class Name'),
               validator: (value) {
                 if (value == null || value.isEmpty) {
                   return 'Please enter class name';
@@ -62,8 +59,9 @@ class _ClassesScreenState extends State<ClassesScreen> {
             ElevatedButton(
               onPressed: () async {
                 if (_formKey.currentState!.validate()) {
-                  final newClass = await ApiService()
-                      .createClass(_classNameController.text);
+                  final newClass = await ApiService().createClass(
+                    _classNameController.text,
+                  );
 
                   if (newClass != null) {
                     Navigator.of(context).pop();
@@ -71,6 +69,7 @@ class _ClassesScreenState extends State<ClassesScreen> {
                     ScaffoldMessenger.of(context).showSnackBar(
                       const SnackBar(
                         content: Text('Class added successfully'),
+                        backgroundColor: Color(0xFF6A0DAD),
                       ),
                     );
                   } else {
@@ -78,7 +77,7 @@ class _ClassesScreenState extends State<ClassesScreen> {
                     ScaffoldMessenger.of(context).showSnackBar(
                       const SnackBar(
                         content: Text('Failed to add class'),
-                        backgroundColor: Colors.red,
+                        backgroundColor: Color(0xFF6A0DAD),
                       ),
                     );
                   }
@@ -94,8 +93,9 @@ class _ClassesScreenState extends State<ClassesScreen> {
 
   Future<void> _showEditClassDialog(SchoolClass schoolClass) async {
     final _formKey = GlobalKey<FormState>();
-    final _classNameController =
-        TextEditingController(text: schoolClass.className);
+    final _classNameController = TextEditingController(
+      text: schoolClass.className,
+    );
 
     await showDialog(
       context: context,
@@ -106,10 +106,7 @@ class _ClassesScreenState extends State<ClassesScreen> {
             key: _formKey,
             child: TextFormField(
               controller: _classNameController,
-              decoration: const InputDecoration(
-                labelText: 'Class Name',
-                border: OutlineInputBorder(),
-              ),
+              decoration: const InputDecoration(labelText: 'Class Name'),
               validator: (value) {
                 if (value == null || value.isEmpty) {
                   return 'Please enter class name';
@@ -128,8 +125,10 @@ class _ClassesScreenState extends State<ClassesScreen> {
             ElevatedButton(
               onPressed: () async {
                 if (_formKey.currentState!.validate()) {
-                  final updatedClass = await ApiService()
-                      .updateClass(schoolClass.id, _classNameController.text);
+                  final updatedClass = await ApiService().updateClass(
+                    schoolClass.id,
+                    _classNameController.text,
+                  );
 
                   if (updatedClass != null) {
                     Navigator.of(context).pop();
@@ -137,6 +136,7 @@ class _ClassesScreenState extends State<ClassesScreen> {
                     ScaffoldMessenger.of(context).showSnackBar(
                       const SnackBar(
                         content: Text('Class updated successfully'),
+                        backgroundColor: Color(0xFF6A0DAD),
                       ),
                     );
                   } else {
@@ -144,7 +144,7 @@ class _ClassesScreenState extends State<ClassesScreen> {
                     ScaffoldMessenger.of(context).showSnackBar(
                       const SnackBar(
                         content: Text('Failed to update class'),
-                        backgroundColor: Colors.red,
+                        backgroundColor: Color(0xFF6A0DAD),
                       ),
                     );
                   }
@@ -186,13 +186,14 @@ class _ClassesScreenState extends State<ClassesScreen> {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
             content: Text('Class deleted successfully'),
+            backgroundColor: Color(0xFF6A0DAD),
           ),
         );
       } else {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
             content: Text('Failed to delete class'),
-            backgroundColor: Colors.red,
+            backgroundColor: Color(0xFF6A0DAD),
           ),
         );
       }
@@ -202,9 +203,7 @@ class _ClassesScreenState extends State<ClassesScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Classes'),
-      ),
+      appBar: AppBar(title: const Text('Classes')),
       body: _isLoading
           ? const Center(child: CircularProgressIndicator())
           : RefreshIndicator(
@@ -218,9 +217,6 @@ class _ClassesScreenState extends State<ClassesScreen> {
                       onPressed: _showAddClassDialog,
                       icon: const Icon(Icons.add),
                       label: const Text('Add Class'),
-                      style: ElevatedButton.styleFrom(
-                        padding: const EdgeInsets.all(16),
-                      ),
                     ),
                     const SizedBox(height: 20),
                     Expanded(
@@ -236,25 +232,41 @@ class _ClassesScreenState extends State<ClassesScreen> {
                               itemBuilder: (context, index) {
                                 final schoolClass = _classes[index];
                                 return Card(
-                                  elevation: 2,
-                                  margin: const EdgeInsets.only(bottom: 10),
                                   child: ListTile(
-                                    leading: const Icon(Icons.class_, size: 40),
-                                    title: Text(schoolClass.className),
+                                    leading: const Icon(
+                                      Icons.class_,
+                                      size: 40,
+                                      color: Color(0xFF6A0DAD),
+                                    ),
+                                    title: Text(
+                                      schoolClass.className,
+                                      style: const TextStyle(
+                                        fontWeight: FontWeight.bold,
+                                      ),
+                                    ),
                                     subtitle: Text(
-                                        'Created: ${DateTime.parse(schoolClass.createdAt).toString().split(' ')[0]}'),
+                                      'Created: ${DateTime.parse(schoolClass.createdAt).toString().split(' ')[0]}',
+                                    ),
                                     trailing: Row(
                                       mainAxisSize: MainAxisSize.min,
                                       children: [
                                         IconButton(
-                                          icon: const Icon(Icons.edit),
+                                          icon: const Icon(
+                                            Icons.edit,
+                                            color: Color(0xFF9370DB),
+                                          ),
                                           onPressed: () =>
                                               _showEditClassDialog(schoolClass),
                                         ),
                                         IconButton(
-                                          icon: const Icon(Icons.delete),
+                                          icon: const Icon(
+                                            Icons.delete,
+                                            color: Colors.red,
+                                          ),
                                           onPressed: () => _confirmDeleteClass(
-                                              schoolClass.id, schoolClass.className),
+                                            schoolClass.id,
+                                            schoolClass.className,
+                                          ),
                                         ),
                                       ],
                                     ),
@@ -269,6 +281,7 @@ class _ClassesScreenState extends State<ClassesScreen> {
             ),
       floatingActionButton: FloatingActionButton(
         onPressed: _loadClasses,
+        backgroundColor: const Color(0xFF6A0DAD),
         child: const Icon(Icons.refresh),
       ),
     );

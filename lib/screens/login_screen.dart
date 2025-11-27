@@ -40,16 +40,14 @@ class _LoginScreenState extends State<LoginScreen> {
         // Navigate to dashboard
         Navigator.pushReplacement(
           context,
-          MaterialPageRoute(
-            builder: (context) => DashboardScreen(user: user),
-          ),
+          MaterialPageRoute(builder: (context) => DashboardScreen(user: user)),
         );
       } else {
         // Show error message
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
             content: Text('Login failed. Please check your credentials.'),
-            backgroundColor: Colors.red,
+            backgroundColor: Color(0xFF6A0DAD),
           ),
         );
       }
@@ -59,10 +57,7 @@ class _LoginScreenState extends State<LoginScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Smart Presence'),
-        centerTitle: true,
-      ),
+      appBar: AppBar(title: const Text('Smart Presence'), centerTitle: true),
       body: Padding(
         padding: const EdgeInsets.all(24.0),
         child: Form(
@@ -74,7 +69,7 @@ class _LoginScreenState extends State<LoginScreen> {
               const Icon(
                 Icons.fingerprint,
                 size: 100,
-                color: Colors.blue,
+                color: Color(0xFF6A0DAD),
               ),
               const SizedBox(height: 30),
               const Text(
@@ -83,7 +78,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 style: TextStyle(
                   fontSize: 32,
                   fontWeight: FontWeight.bold,
-                  color: Colors.blue,
+                  color: Color(0xFF6A0DAD),
                 ),
               ),
               const SizedBox(height: 40),
@@ -91,7 +86,6 @@ class _LoginScreenState extends State<LoginScreen> {
                 controller: _emailController,
                 decoration: const InputDecoration(
                   labelText: 'Email',
-                  border: OutlineInputBorder(),
                   prefixIcon: Icon(Icons.email),
                 ),
                 validator: (value) {
@@ -109,7 +103,6 @@ class _LoginScreenState extends State<LoginScreen> {
                 controller: _passwordController,
                 decoration: const InputDecoration(
                   labelText: 'Password',
-                  border: OutlineInputBorder(),
                   prefixIcon: Icon(Icons.lock),
                 ),
                 obscureText: true,
@@ -126,18 +119,9 @@ class _LoginScreenState extends State<LoginScreen> {
               const SizedBox(height: 30),
               ElevatedButton(
                 onPressed: _isLoading ? null : _login,
-                style: ElevatedButton.styleFrom(
-                  padding: const EdgeInsets.all(16),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                ),
                 child: _isLoading
                     ? const CircularProgressIndicator()
-                    : const Text(
-                        'Login',
-                        style: TextStyle(fontSize: 18),
-                      ),
+                    : const Text('Login', style: TextStyle(fontSize: 18)),
               ),
             ],
           ),

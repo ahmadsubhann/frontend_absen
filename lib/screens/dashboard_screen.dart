@@ -63,10 +63,6 @@ class _DashboardScreenState extends State<DashboardScreen> {
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     Card(
-                      elevation: 4,
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(12),
-                      ),
                       child: Padding(
                         padding: const EdgeInsets.all(16.0),
                         child: Column(
@@ -83,14 +79,13 @@ class _DashboardScreenState extends State<DashboardScreen> {
                               style: const TextStyle(
                                 fontSize: 24,
                                 fontWeight: FontWeight.bold,
+                                color: Color(0xFF6A0DAD),
                               ),
                             ),
                             const SizedBox(height: 8),
                             Text(
                               'Last login: ${DateFormat('MMM dd, yyyy').format(DateTime.now())}',
-                              style: const TextStyle(
-                                color: Colors.grey,
-                              ),
+                              style: const TextStyle(color: Colors.grey),
                             ),
                           ],
                         ),
@@ -105,7 +100,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                             'Students',
                             '${_stats?.totalStudents ?? 0}',
                             Icons.people,
-                            Colors.blue,
+                            const Color(0xFF6A0DAD),
                           ),
                         ),
                         const SizedBox(width: 10),
@@ -114,7 +109,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                             'Classes',
                             '${_stats?.totalClasses ?? 0}',
                             Icons.class_,
-                            Colors.green,
+                            const Color(0xFF9370DB),
                           ),
                         ),
                       ],
@@ -127,7 +122,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                             'Today Attendance',
                             '${_stats?.todayAttendances ?? 0}',
                             Icons.check_circle,
-                            Colors.orange,
+                            const Color(0xFFBA55D3),
                           ),
                         ),
                         const SizedBox(width: 10),
@@ -136,15 +131,22 @@ class _DashboardScreenState extends State<DashboardScreen> {
                             'Date',
                             DateFormat('MMM dd').format(DateTime.now()),
                             Icons.calendar_today,
-                            Colors.purple,
+                            const Color(0xFF8A2BE2),
                           ),
                         ),
                       ],
                     ),
                     const SizedBox(height: 30),
                     // Quick actions
+                    const Text(
+                      'Quick Actions',
+                      style: TextStyle(
+                        fontSize: 20,
+                        fontWeight: FontWeight.bold,
+                        color: Color(0xFF6A0DAD),
+                      ),
+                    ),
                     const SizedBox(height: 20),
-                    const SizedBox(height: 10),
                     GridView.count(
                       crossAxisCount: 2,
                       crossAxisSpacing: 10,
@@ -155,7 +157,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                         _buildActionCard(
                           'Students',
                           Icons.people,
-                          Colors.blue,
+                          const Color(0xFF6A0DAD),
                           () {
                             Navigator.push(
                               context,
@@ -168,7 +170,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                         _buildActionCard(
                           'Classes',
                           Icons.class_,
-                          Colors.green,
+                          const Color(0xFF9370DB),
                           () {
                             Navigator.push(
                               context,
@@ -181,7 +183,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                         _buildActionCard(
                           'Attendance',
                           Icons.check_circle,
-                          Colors.orange,
+                          const Color(0xFFBA55D3),
                           () {
                             Navigator.push(
                               context,
@@ -194,12 +196,13 @@ class _DashboardScreenState extends State<DashboardScreen> {
                         _buildActionCard(
                           'Reports',
                           Icons.bar_chart,
-                          Colors.purple,
+                          const Color(0xFF8A2BE2),
                           () {
                             // TODO: Implement reports screen
                             ScaffoldMessenger.of(context).showSnackBar(
                               const SnackBar(
                                 content: Text('Reports feature coming soon!'),
+                                backgroundColor: Color(0xFF6A0DAD),
                               ),
                             );
                           },
@@ -212,17 +215,19 @@ class _DashboardScreenState extends State<DashboardScreen> {
             ),
       floatingActionButton: FloatingActionButton(
         onPressed: _loadDashboardData,
+        backgroundColor: const Color(0xFF6A0DAD),
         child: const Icon(Icons.refresh),
       ),
     );
   }
 
-  Widget _buildStatCard(String title, String value, IconData icon, Color color) {
+  Widget _buildStatCard(
+    String title,
+    String value,
+    IconData icon,
+    Color color,
+  ) {
     return Card(
-      elevation: 4,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(12),
-      ),
       child: Padding(
         padding: const EdgeInsets.all(16.0),
         child: Column(
@@ -231,17 +236,11 @@ class _DashboardScreenState extends State<DashboardScreen> {
             const SizedBox(height: 8),
             Text(
               value,
-              style: const TextStyle(
-                fontSize: 24,
-                fontWeight: FontWeight.bold,
-              ),
+              style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
             ),
             Text(
               title,
-              style: const TextStyle(
-                fontSize: 14,
-                color: Colors.grey,
-              ),
+              style: const TextStyle(fontSize: 14, color: Colors.grey),
             ),
           ],
         ),
@@ -250,15 +249,15 @@ class _DashboardScreenState extends State<DashboardScreen> {
   }
 
   Widget _buildActionCard(
-      String title, IconData icon, Color color, VoidCallback onTap) {
+    String title,
+    IconData icon,
+    Color color,
+    VoidCallback onTap,
+  ) {
     return Card(
-      elevation: 4,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(12),
-      ),
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(16),
         child: Padding(
           padding: const EdgeInsets.all(16.0),
           child: Column(

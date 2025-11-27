@@ -72,10 +72,7 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
               mainAxisSize: MainAxisSize.min,
               children: [
                 DropdownButtonFormField<String>(
-                  decoration: const InputDecoration(
-                    labelText: 'Student',
-                    border: OutlineInputBorder(),
-                  ),
+                  decoration: const InputDecoration(labelText: 'Student'),
                   items: _students.map((student) {
                     return DropdownMenuItem(
                       value: student.id.toString(),
@@ -94,10 +91,7 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
                 ),
                 const SizedBox(height: 10),
                 DropdownButtonFormField<String>(
-                  decoration: const InputDecoration(
-                    labelText: 'Type',
-                    border: OutlineInputBorder(),
-                  ),
+                  decoration: const InputDecoration(labelText: 'Type'),
                   value: _attendanceType,
                   items: const [
                     DropdownMenuItem(value: 'in', child: Text('Time In')),
@@ -134,6 +128,7 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
                   ScaffoldMessenger.of(context).showSnackBar(
                     const SnackBar(
                       content: Text('Manual attendance recorded'),
+                      backgroundColor: Color(0xFF6A0DAD),
                     ),
                   );
                   _loadAttendances(); // Refresh the list
@@ -150,9 +145,7 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Attendance'),
-      ),
+      appBar: AppBar(title: const Text('Attendance')),
       body: _isLoading
           ? const Center(child: CircularProgressIndicator())
           : RefreshIndicator(
@@ -169,16 +162,17 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
                             onPressed: () => _selectDate(context),
                             icon: const Icon(Icons.calendar_today),
                             label: Text(
-                                DateFormat('MMMM dd, yyyy').format(_selectedDate)),
-                            style: ElevatedButton.styleFrom(
-                              padding: const EdgeInsets.all(16),
+                              DateFormat('MMMM dd, yyyy').format(_selectedDate),
                             ),
                           ),
                         ),
                         const SizedBox(width: 10),
                         IconButton(
                           onPressed: _loadAttendances,
-                          icon: const Icon(Icons.refresh),
+                          icon: const Icon(
+                            Icons.refresh,
+                            color: Color(0xFF6A0DAD),
+                          ),
                         ),
                       ],
                     ),
@@ -187,9 +181,6 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
                       onPressed: _showManualAttendanceDialog,
                       icon: const Icon(Icons.add),
                       label: const Text('Manual Attendance'),
-                      style: ElevatedButton.styleFrom(
-                        padding: const EdgeInsets.all(16),
-                      ),
                     ),
                     const SizedBox(height: 20),
                     Expanded(
@@ -201,7 +192,7 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
                                   const Icon(
                                     Icons.check_circle_outline,
                                     size: 60,
-                                    color: Colors.grey,
+                                    color: Color(0xFF6A0DAD),
                                   ),
                                   const SizedBox(height: 20),
                                   const Text(
@@ -224,24 +215,34 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
                               itemBuilder: (context, index) {
                                 final attendance = _attendances[index];
                                 return Card(
-                                  elevation: 2,
-                                  margin: const EdgeInsets.only(bottom: 10),
                                   child: ListTile(
                                     leading: CircleAvatar(
+                                      backgroundColor: const Color(0xFF6A0DAD),
                                       child: Text(
-                                        (attendance.studentData?['student_name'] as String?)
+                                        (attendance.studentData?['student_name']
+                                                    as String?)
                                                 ?.substring(0, 1) ??
                                             '?',
+                                        style: const TextStyle(
+                                          color: Colors.white,
+                                        ),
                                       ),
                                     ),
-                                    title: Text(attendance.studentData?['student_name'] as String? ??
-                                        'Unknown Student'),
+                                    title: Text(
+                                      attendance.studentData?['student_name']
+                                              as String? ??
+                                          'Unknown Student',
+                                      style: const TextStyle(
+                                        fontWeight: FontWeight.bold,
+                                      ),
+                                    ),
                                     subtitle: Column(
                                       crossAxisAlignment:
                                           CrossAxisAlignment.start,
                                       children: [
                                         Text(
-                                            '${attendance.studentData?['nis'] as String? ?? 'NIS'} - ${(attendance.studentData?['school_class'] as Map<String, dynamic>?)?['class_name'] as String? ?? 'No Class'}'),
+                                          '${attendance.studentData?['nis'] as String? ?? 'NIS'} - ${(attendance.studentData?['school_class'] as Map<String, dynamic>?)?['class_name'] as String? ?? 'No Class'}',
+                                        ),
                                         const SizedBox(height: 5),
                                         Text(
                                           'Time In: ${attendance.timeIn}',
@@ -260,13 +261,15 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
                                     ),
                                     trailing: Container(
                                       padding: const EdgeInsets.symmetric(
-                                          horizontal: 10, vertical: 5),
+                                        horizontal: 10,
+                                        vertical: 5,
+                                      ),
                                       decoration: BoxDecoration(
                                         color: attendance.status == 'hadir'
-                                            ? Colors.green
+                                            ? const Color(0xFF6A0DAD)
                                             : attendance.status == 'manual'
-                                                ? Colors.orange
-                                                : Colors.red,
+                                            ? const Color(0xFF9370DB)
+                                            : Colors.red,
                                         borderRadius: BorderRadius.circular(12),
                                       ),
                                       child: Text(

@@ -15,13 +15,77 @@ class MyApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       title: 'Smart Presence',
       theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.blue),
+        colorScheme: ColorScheme.fromSeed(
+          seedColor: const Color(0xFF6A0DAD), // Royal Purple
+          primary: const Color(0xFF6A0DAD),
+          secondary: const Color(0xFF9370DB), // Medium Purple
+          tertiary: const Color(0xFFBA55D3), // Medium Orchid
+        ),
         useMaterial3: true,
+        appBarTheme: const AppBarTheme(
+          backgroundColor: Color(0xFF6A0DAD),
+          foregroundColor: Colors.white,
+          elevation: 4,
+          shadowColor: Colors.black26,
+          titleTextStyle: TextStyle(
+            color: Colors.white,
+            fontSize: 20,
+            fontWeight: FontWeight.bold,
+          ),
+        ),
+        elevatedButtonTheme: ElevatedButtonThemeData(
+          style: ElevatedButton.styleFrom(
+            backgroundColor: const Color(0xFF6A0DAD),
+            foregroundColor: Colors.white,
+            padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(12),
+            ),
+            elevation: 4,
+            textStyle: const TextStyle(
+              fontSize: 16,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+        ),
+        textButtonTheme: TextButtonThemeData(
+          style: TextButton.styleFrom(
+            foregroundColor: const Color(0xFF6A0DAD),
+            textStyle: const TextStyle(fontWeight: FontWeight.bold),
+          ),
+        ),
+        inputDecorationTheme: const InputDecorationTheme(
+          border: OutlineInputBorder(
+            borderSide: BorderSide(color: Color(0xFF9370DB)),
+            borderRadius: BorderRadius.all(Radius.circular(12)),
+          ),
+          enabledBorder: OutlineInputBorder(
+            borderSide: BorderSide(color: Color(0xFF9370DB)),
+            borderRadius: BorderRadius.all(Radius.circular(12)),
+          ),
+          focusedBorder: OutlineInputBorder(
+            borderSide: BorderSide(color: Color(0xFF6A0DAD), width: 2),
+            borderRadius: BorderRadius.all(Radius.circular(12)),
+          ),
+          labelStyle: TextStyle(color: Color(0xFF6A0DAD)),
+          prefixIconColor: Color(0xFF6A0DAD),
+        ),
+        cardTheme: const CardTheme(
+          elevation: 4,
+          shadowColor: Colors.black26,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(16),
+          ),
+          margin: EdgeInsets.all(8),
+        ),
+        snackBarTheme: const SnackBarThemeData(
+          backgroundColor: Color(0xFF6A0DAD),
+          contentTextStyle: TextStyle(color: Colors.white),
+          actionTextColor: Colors.white70,
+        ),
       ),
       home: LoginScreen(),
-      routes: {
-        '/login': (context) => LoginScreen(),
-      },
+      routes: {'/login': (context) => LoginScreen()},
     );
   }
 }
